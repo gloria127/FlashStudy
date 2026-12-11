@@ -2,11 +2,15 @@
 
 Локальное приложение для учебных карточек с текстом и фотографиями. Работает без интернета после установки. Наборы можно переносить между устройствами в файлах `.flashcards`.
 
-Готовые сборки доступны в разделе **Releases**. Скачайте и распакуйте архив релиза, затем выберите нужный файл.
+## Скачать FlashStudy
+
+- **[Скачать для Windows x64](https://github.com/gloria127/FlashStudy/releases/latest/download/FlashStudy.exe)**
+- **[Скачать установщик для iPad и iPhone](https://github.com/gloria127/FlashStudy/releases/latest/download/FlashStudy-iPad-Setup.exe)** · скачайте и запустите на компьютере с Windows.
+- [Скачать архив с обеими версиями и инструкциями](https://github.com/gloria127/FlashStudy/releases/download/v1.0.1/FlashStudy-v1.0.1.zip)
 
 ## Windows
 
-1. Найдите в архиве `FlashStudy.exe` для Windows x64.
+1. Скачайте `FlashStudy.exe` по ссылке для Windows выше.
 2. Запустите файл двойным щелчком.
 3. FlashStudy сам откроется в браузере. Создайте набор или нажмите **«Импорт»**.
 
