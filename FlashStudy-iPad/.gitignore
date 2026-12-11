@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+build/
+test-results/
+__pycache__/
+.venv/
+*.sqlite3
+

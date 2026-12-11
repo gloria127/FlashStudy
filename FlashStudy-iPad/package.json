@@ -1,0 +1,23 @@
+{
+  "name": "flashstudy",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --configLoader native"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "^2.8.15",
+    "idb": "^8.0.3",
+    "lucide-react": "0.468.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "typescript": "5.9.2",
+    "vite": "6.3.6"
+  }
+}

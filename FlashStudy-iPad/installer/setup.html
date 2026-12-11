@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{.Title}}</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;background:#f6f7fb;color:#262740}
+body{max-width:680px;margin:6vh auto;padding:0 20px;line-height:1.55}
+h1{font-size:clamp(2rem,7vw,3rem);margin:.4em 0;letter-spacing:-.05em}
+h2{font-size:1.13rem}p,li{margin:0 0 .85em}ol{padding-left:1.5em}
+.banner{display:flex;align-items:center;gap:12px;font-weight:650;color:#4438c8}
+.mark{display:grid;place-items:center;width:37px;height:37px;border-radius:10px;background:#4842d9;color:white;font-size:23px}
+.panel{padding:18px;border:1px solid #dfe1ef;background:white;border-radius:15px;margin:1.2em 0}
+a,button{font-weight:640;color:#4438c8}button{font-size:1rem;background:white;border:1px solid #d4d7e8;border-radius:9px;padding:8px 14px;cursor:pointer}
+.cta{display:inline-block;background:#4842d9;color:white;border-radius:9px;padding:9px 14px;text-decoration:none}
+.address{font-family:ui-monospace,monospace;font-size:1.01em;overflow-wrap:anywhere;user-select:all;display:block;padding:7px 10px;background:#eeedff;border-radius:7px;color:#31298e}
+details{margin-top:13px;font-size:.85em;color:#545670}code{overflow-wrap:anywhere}.subtle{color:#565974}
+@media (prefers-color-scheme:dark){:root{background:#191a29;color:#f0efff}.panel,button{background:#24253b;border-color:#393c58}a,button,.banner{color:#c1b9ff}.address{background:#35315a;color:#e5e0ff}.subtle,details{color:#c0c1db}}
+</style></head>
+<body><div class="banner"><span class="mark" aria-hidden="true">ϟ</span> FlashStudy</div>
+{{if .Stopped}}
+<h1>Установка завершена</h1><p>Теперь эту вкладку можно закрыть.</p>
+{{else if .BadLink}}
+<h1>Откройте ссылку с компьютера</h1><p>В установщике FlashStudy на Windows отображается адрес для этого сеанса. Введите его полностью в Safari на iPad.</p>
+{{else if .Local}}
+<h1>Установка на iPad</h1>
+<p>Подключите iPad и компьютер к одной домашней сети. Откройте Safari на iPad и введите один из адресов целиком.</p>
+<div class="panel">
+{{range .Links}}<h2>{{.Name}}</h2><p><code class="address">{{.URL}}</code></p>
+{{else}}<p>Установщик пока не нашёл адрес домашней сети. Подключите компьютер к сети и запустите установщик заново.</p>{{end}}
+</div>
+<p class="subtle">Сверьте название локального сертификата на компьютере и iPad. Оно должно быть <strong>{{.Cert}}</strong>.</p>
+<details><summary>Отпечаток сертификата SHA-256</summary><code>{{.Fingerprint}}</code></details>
+<p>Откройте FlashStudy с иконки на iPad. Когда увидите сообщение «Готово к работе без сети», закройте установщик.</p>
+<form action="/finish" method="post"><input type="hidden" name="code" value="{{.Code}}"><button type="submit">Завершить установку</button></form>
+{{else}}
+<h1>Добавьте FlashStudy на iPad</h1>
+<ol>
+<li>Сверьте имя сертификата <strong>{{.Cert}}</strong> с именем на компьютере. Скачайте профиль с сертификатом и разрешите загрузку.<br><a class="cta" href="/cert/{{.Code}}/FlashStudy-iPad.mobileconfig">Скачать профиль с сертификатом</a></li>
+<li>Откройте <strong>Настройки → Профиль загружен</strong> и установите профиль. Если пункта нет, откройте <strong>Основные → VPN и управление устройством</strong>.</li>
+<li>В <strong>Основные → Об этом устройстве → Настройки доверия сертификатов</strong> включите доверие для <strong>{{.Cert}}</strong>.</li>
+<li>Вернитесь в Safari и откройте приложение. Нажмите <strong>Поделиться → На экран «Домой»</strong>. Если Safari предлагает «Открыть как веб-приложение», включите этот параметр.<br><a class="cta" href="{{.App}}">Открыть FlashStudy</a></li>
+<li>Запустите FlashStudy с иконки, пока установщик на компьютере открыт. Дождитесь сообщения <strong>«Готово к работе без сети»</strong>.</li>
+</ol>
+<details><summary>Отпечаток сертификата SHA-256</summary><code>{{.Fingerprint}}</code></details>
+{{end}}
+</body></html>
+
